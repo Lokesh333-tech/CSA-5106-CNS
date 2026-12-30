@@ -4,14 +4,14 @@
 
 int main()
 {
-    char text[100], key[27], alpha[27] = "";
+    char text[100], key[27], alpha[27];
     int i, j, k = 0, used[26] = {0};
 
     printf("Enter plaintext: ");
-    scanf("%s", text);
+    fgets(text, sizeof(text), stdin);
 
     printf("Enter key word: ");
-    scanf("%s", key);
+    scanf("%26s", key);
 
     for(i = 0; key[i] != '\0'; i++)
     {
@@ -30,9 +30,9 @@ int main()
 
     for(i = 0; text[i] != '\0'; i++)
     {
-        if(isalpha(text[i]))
+        if(isalpha((unsigned char)text[i]))
         {
-            j = toupper(text[i]) - 'A';
+            j = toupper((unsigned char)text[i]) - 'A';
             text[i] = alpha[j];
         }
     }
