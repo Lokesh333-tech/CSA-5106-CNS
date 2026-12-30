@@ -1,0 +1,28 @@
+#include <stdio.h>
+#include <ctype.h>
+
+int main()
+{
+    char text[100];
+    int i, c, p;
+
+    int a = 3, b = 15;
+    int inv = 9;
+
+    printf("Enter ciphertext: ");
+    fgets(text, sizeof(text), stdin);
+
+    for(i = 0; text[i] != '\0'; i++)
+    {
+        if(isalpha((unsigned char)text[i]))
+        {
+            c = toupper(text[i]) - 'A';
+            p = (inv * (c - b + 26)) % 26;
+            text[i] = p + 'A';
+        }
+    }
+
+    printf("Decrypted text: %s", text);
+
+    return 0;
+}
